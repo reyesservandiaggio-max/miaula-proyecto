@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiAula - Panel</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/estilos.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar bg-white border-bottom">
+    <div class="container-fluid">
+    <span class="navbar-brand logo">MiAula</span>
+    <div class="d-flex align-items-center gap-3">
+        <span id="nombreUsuario"></span>
+        <button id="btnSalir" class="btn btn-outline-secondary btn-sm">Salir</button>
+    </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Mis cursos</h4>
+    <button id="btnCrearCurso" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#modalCurso">
+        + Crear curso
+    </button>
+    <button id="btnUnirse" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#modalUnirse">
+        + Unirse a un curso
+    </button>
+    </div>
+
+    <div id="listaCursos" class="row g-3"></div>
+    <p id="sinCursos" class="text-muted d-none"></p>
+
+    <section id="seccionDocente" class="d-none mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <strong>Solicitudes de alumnos</strong>
+        <span id="contadorPendientes" class="badge text-bg-warning"></span>
+        </div>
+        <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Usuario</th>
+                <th>Estado</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+            </thead>
+            <tbody id="tablaAlumnos"></tbody>
+        </table>
+        </div>
+        <p id="sinAlumnos" class="text-muted text-center p-3 mb-0 d-none">
+        Todavia no hay alumnos registrados
+        </p>
+    </div>
+    </section>
+</main>
+
+<div class="modal fade" id="modalCurso" tabindex="-1">
+    <div class="modal-dialog">
+    <form id="formCurso" class="modal-content">
+        <div class="modal-header">
+        <h5 class="modal-title">Crear curso</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+        <div class="mb-3">
+            <label for="cursoNombre" class="form-label">Nombre del curso</label>
+            <input type="text" id="cursoNombre" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="cursoSeccion" class="form-label">Seccion</label>
+            <input type="text" id="cursoSeccion" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label for="cursoColor" class="form-label">Color</label>
+            <select id="cursoColor" class="form-select">
+            <option value="#1a73e8">Azul</option>
+            <option value="#1e8e3e">Verde</option>
+            <option value="#d93025">Rojo</option>
+            <option value="#e8710a">Naranja</option>
+            <option value="#9334e6">Morado</option>
+            <option value="#129eaf">Turquesa</option>
+            </select>
+        </div>
+        </div>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Crear</button>
+        </div>
+    </form>
+    </div>
+</div>
+
+<div class="modal fade" id="modalUnirse" tabindex="-1">
+    <div class="modal-dialog">
+    <form id="formUnirse" class="modal-content">
+        <div class="modal-header">
+        <h5 class="modal-title">Unirse a un curso</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+        <div id="errorUnirse" class="alert alert-danger d-none"></div>
+        <label for="codigoCurso" class="form-label">Codigo del curso</label>
+        <input type="text" id="codigoCurso" class="form-control" maxlength="6" required>
+        <div class="form-text">Pidele el codigo a tu docente</div>
+        </div>
+        <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Unirse</button>
+        </div>
+    </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/panel.js"></script>
+</body>
+</html>

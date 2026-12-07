@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<!-- La linea de arriba dice: esto es una pagina web -->
+<!-- Empieza la pagina, escrita en espanol -->
+<html lang="es">
+<!-- Empieza la cabeza: cosas que no se ven en pantalla -->
+<head>
+<!-- Para que se vean bien las letras -->
+<meta charset="UTF-8">
+<!-- Para que la pagina se vea bien en el celular -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- El nombre que sale en la pestana del navegador -->
+<title>MiAula - Curso</title>
+<!-- Trae el diseno de Bootstrap (botones y tarjetas ya hechos) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Trae mis propios colores y estilos -->
+<link href="css/estilos.css" rel="stylesheet">
+<!-- Termina la cabeza -->
+</head>
+<!-- Empieza lo que se ve en la pantalla -->
+<body>
+<!-- Barra de arriba, con fondo blanco y una rayita abajo -->
+<nav class="navbar bg-white border-bottom">
+    <!-- Caja que ocupa todo el ancho de la barra -->
+    <div class="container-fluid">
+    <!-- Caja izquierda: pone las cosas en fila y con espacio -->
+    <div class="d-flex align-items-center gap-3">
+        <!-- Boton para volver al panel -->
+        <a href="panel.html" class="btn btn-outline-secondary btn-sm">Volver</a>
+        <!-- El nombre MiAula -->
+        <span class="navbar-brand logo mb-0">MiAula</span>
+    <!-- Termina la caja izquierda -->
+    </div>
+    <!-- Caja derecha: pone las cosas en fila y con espacio -->
+    <div class="d-flex align-items-center gap-3">
+        <!-- Aqui se escribe tu nombre -->
+        <span id="nombreUsuario"></span>
+        <!-- Boton para salir de tu cuenta -->
+        <button id="btnSalir" class="btn btn-outline-secondary btn-sm">Salir</button>
+    <!-- Termina la caja derecha -->
+    </div>
+    <!-- Termina la caja del ancho -->
+    </div>
+<!-- Termina la barra de arriba -->
+</nav>
+
+<!-- Empieza la parte principal, centrada y con espacio -->
+<main class="container py-4">
+    <!-- Caja grande de color con el nombre del curso -->
+    <div id="bannerCurso" class="banner-curso mb-3">
+    <!-- Aqui se escribe el nombre del curso -->
+    <h3 id="cursoTitulo" class="mb-1"></h3>
+    <!-- Aqui se escribe la seccion -->
+    <span id="cursoSeccion"></span>
+    <!-- Aqui se escribe el codigo de la clase (escondido, solo lo ve el docente) -->
+    <span id="cursoCodigo" class="d-none mt-2"></span>
+    <!-- Termina la caja de color -->
+    </div>
+
+    <!-- Lista de pestanas -->
+    <ul class="nav nav-tabs mb-4" role="tablist">
+    <!-- Lugar de la primera pestana -->
+    <li class="nav-item" role="presentation">
+        <!-- Pestana Tablon (la que esta abierta al empezar) -->
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabTablon" type="button">Tablon</button>
+    <!-- Termina el lugar de la pestana -->
+    </li>
+    <!-- Lugar de la segunda pestana -->
+    <li class="nav-item" role="presentation">
+        <!-- Pestana Trabajo de clase -->
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabTrabajo" type="button">Trabajo de clase</button>
+    <!-- Termina el lugar de la pestana -->
+    </li>
+    <!-- Lugar de la tercera pestana -->
+    <li class="nav-item" role="presentation">
+        <!-- Pestana Personas -->
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPersonas" type="button">Personas</button>
+    <!-- Termina el lugar de la pestana -->
+    </li>
+    <!-- Lugar de la cuarta pestana -->
+    <li class="nav-item" role="presentation">
+        <!-- Pestana Calificaciones -->
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabCalificaciones" type="button">Calificaciones</button>
+    <!-- Termina el lugar de la pestana -->
+    </li>
+    <!-- Lugar de la pestana Reporte (escondida, solo la ve el docente) -->
+    <li id="itemReporte" class="nav-item d-none" role="presentation">
+        <!-- Pestana Reporte -->
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabReporte" type="button">Reporte</button>
+    <!-- Termina el lugar de la pestana -->
+    </li>
+    <!-- Termina la lista de pestanas -->
+    </ul>
+
+    <!-- Zona donde se muestra el contenido de cada pestana -->
+    <div class="tab-content">
+    <!-- Contenido del Tablon (el que se ve al empezar) -->
+    <div class="tab-pane fade show active" id="tabTablon">
+        <!-- Tarjeta para escribir anuncios (escondida, solo la ve el docente) -->
+        <div id="cajaAnuncio" class="card shadow-sm mb-3 d-none">
+        <!-- Adentro de la tarjeta -->
+        <div class="card-body">
+            <!-- Formulario para publicar un anuncio -->
+            <form id="formAnuncio">
+            <!-- Texto que explica la cajita de abajo -->
+            <label for="textoAnuncio" class="form-label">Anuncia algo a la clase</label>
+            <!-- Cajita grande donde se escribe el anuncio (no se puede dejar vacia) -->
+            <textarea id="textoAnuncio" class="form-control mb-2" rows="3" required></textarea>
+            <!-- Caja que manda el boton a la derecha -->
+            <div class="text-end">
+                <!-- Boton para publicar el anuncio -->
+                <button type="submit" class="btn btn-primary">Publicar</button>
+            <!-- Termina la caja de la derecha -->
+            </div>
+            <!-- Termina el formulario -->
+            </form>
+        <!-- Termina el adentro de la tarjeta -->
+        </div>
+        <!-- Termina la tarjeta -->
+        </div>
+        <!-- Aqui se muestran los anuncios publicados -->
+        <div id="listaAnuncios"></div>
+        <!-- Mensaje para cuando no hay anuncios (escondido) -->
+        <p id="sinAnuncios" class="text-muted d-none">Todavia no hay anuncios en este curso</p>
+    <!-- Termina el contenido del Tablon -->
+    </div>
+
+    <!-- Contenido de Trabajo de clase (las tareas) -->
+    <div class="tab-pane fade" id="tabTrabajo">
+        <!-- Caja con el titulo a la izquierda y el boton a la derecha -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+        <!-- Titulo Tareas -->
+        <h5 class="mb-0">Tareas</h5>
+        <!-- Boton para crear tarea (escondido, solo lo ve el docente) -->
+        <button id="btnNuevaTarea" class="btn btn-primary d-none" data-bs-toggle="modal" data-bs-target="#modalTarea">
+            <!-- Texto del boton -->
+            + Crear tarea
+        <!-- Termina el boton -->
+        </button>
+        <!-- Termina la caja del titulo y el boton -->
+        </div>
+        <!-- Aqui se muestran las tareas -->
+        <div id="listaTareas"></div>
+        <!-- Mensaje para cuando no hay tareas (escondido) -->
+        <p id="sinTareas" class="text-muted d-none">Todavia no hay tareas en este curso</p>
+    <!-- Termina el contenido de Trabajo de clase -->
+    </div>
+
+    <!-- Contenido de Personas -->
+    <div class="tab-pane fade" id="tabPersonas">
+        <!-- Titulo Docente con una rayita abajo -->
+        <h5 class="pb-2 border-bottom">Docente</h5>
+        <!-- Aqui se muestra el docente -->
+        <div id="listaDocente" class="mb-4"></div>
+
+        <!-- Caja con el titulo Alumnos y la cantidad -->
+        <div class="d-flex justify-content-between align-items-center pb-2 border-bottom mb-3">
+        <!-- Titulo Alumnos -->
+        <h5 class="mb-0">Alumnos</h5>
+        <!-- Aqui se escribe cuantos alumnos hay -->
+        <span id="contadorAlumnos" class="text-muted"></span>
+        <!-- Termina la caja del titulo -->
+        </div>
+        <!-- Aqui se muestran los alumnos -->
+        <div id="listaAlumnos"></div>
+        <!-- Mensaje para cuando no hay alumnos (escondido) -->
+        <p id="sinAlumnos" class="text-muted d-none">Todavia no hay alumnos en este curso</p>
+    <!-- Termina el contenido de Personas -->
+    </div>
+
+    <!-- Contenido de Calificaciones (las notas) -->
+    <div class="tab-pane fade" id="tabCalificaciones">
+        <!-- Tarjeta blanca con sombra -->
+        <div class="card shadow-sm">
+        <!-- Para que la tabla se pueda mover de lado en pantallas chicas -->
+        <div class="table-responsive">
+            <!-- Empieza la tabla -->
+            <table class="table align-middle mb-0">
+            <!-- Parte de arriba de la tabla (los titulos) -->
+            <thead id="cabeceraNotas"></thead>
+            <!-- Parte de abajo de la tabla (las notas) -->
+            <tbody id="cuerpoNotas"></tbody>
+            <!-- Termina la tabla -->
+            </table>
+        <!-- Termina la caja que mueve la tabla -->
+        </div>
+        <!-- Termina la tarjeta -->
+        </div>
+        <!-- Mensaje para cuando no hay notas (escondido) -->
+        <p id="sinNotas" class="text-muted d-none mt-3"></p>
+    <!-- Termina el contenido de Calificaciones -->
+    </div>
+    <!-- Contenido del Reporte (solo para el docente) -->
+    <div class="tab-pane fade" id="tabReporte">
+        <!-- Aqui se dibujan los datos del reporte -->
+        <div id="contenidoReporte"></div>
+        <!-- Mensaje para cuando no hay notas para el reporte (escondido) -->
+        <p id="sinReporte" class="text-muted d-none">Todavia no hay notas para mostrar el reporte</p>
+    <!-- Termina el contenido del Reporte -->
+    </div>
+    <!-- Termina la zona del contenido -->
+    </div>
+<!-- Termina la parte principal -->
+</main>
+
+<!-- Ventana emergente para crear tareas (escondida hasta apretar el boton) -->
+<div class="modal fade" id="modalTarea" tabindex="-1">
+    <!-- Caja de la ventana, al centro de la pantalla -->
+    <div class="modal-dialog">
+    <!-- Formulario de la ventana -->
+    <form id="formTarea" class="modal-content">
+        <!-- Parte de arriba de la ventana -->
+        <div class="modal-header">
+        <!-- Titulo de la ventana -->
+        <h5 class="modal-title">Crear tarea</h5>
+        <!-- Boton X para cerrar la ventana -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <!-- Termina la parte de arriba -->
+        </div>
+        <!-- Parte del medio, donde se escribe -->
+        <div class="modal-body">
+        <!-- Grupo del titulo de la tarea -->
+        <div class="mb-3">
+            <!-- Texto que explica la cajita de abajo -->
+            <label for="tareaTitulo" class="form-label">Titulo</label>
+            <!-- Cajita para escribir el titulo (no se puede dejar vacia) -->
+            <input type="text" id="tareaTitulo" class="form-control" required>
+        <!-- Termina el grupo del titulo -->
+        </div>
+        <!-- Grupo de las instrucciones -->
+        <div class="mb-3">
+            <!-- Texto que explica la cajita de abajo -->
+            <label for="tareaInstrucciones" class="form-label">Instrucciones</label>
+            <!-- Cajita grande para escribir las instrucciones -->
+            <textarea id="tareaInstrucciones" class="form-control" rows="4"></textarea>
+        <!-- Termina el grupo de instrucciones -->
+        </div>
+        <!-- Fila que pone dos cosas lado a lado -->
+        <div class="row">
+            <!-- Mitad izquierda de la fila -->
+            <div class="col-6">
+            <!-- Texto que explica la cajita de abajo -->
+            <label for="tareaFecha" class="form-label">Fecha limite</label>
+            <!-- Para elegir una fecha en el calendario (hay que elegirla) -->
+            <input type="date" id="tareaFecha" class="form-control" required>
+            <!-- Termina la mitad izquierda -->
+            </div>
+            <!-- Mitad derecha de la fila -->
+            <div class="col-6">
+            <!-- Texto que explica la cajita de abajo -->
+            <label for="tareaPuntaje" class="form-label">Puntaje maximo</label>
+            <!-- Para escribir un numero del 1 al 20 (empieza en 20) -->
+            <input type="number" id="tareaPuntaje" class="form-control" value="20" min="1" max="20" required>
+            <!-- Termina la mitad derecha -->
+            </div>
+        <!-- Termina la fila -->
+        </div>
+        <!-- Termina la parte del medio -->
+        </div>
+        <!-- Parte de abajo, donde estan los botones -->
+        <div class="modal-footer">
+        <!-- Boton para cerrar sin guardar -->
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <!-- Boton para guardar la tarea -->
+        <button type="submit" class="btn btn-primary">Crear</button>
+        <!-- Termina la parte de abajo -->
+        </div>
+    <!-- Termina el formulario -->
+    </form>
+    <!-- Termina la caja de la ventana -->
+    </div>
+<!-- Termina la ventana emergente -->
+</div>
+
+<!-- Trae el codigo de Bootstrap que hace funcionar las pestanas y la ventana -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Trae mi archivo que guarda y lee la informacion -->
+<script src="js/datos.js"></script>
+<!-- Trae mi archivo que hace funcionar esta pagina -->
+<script src="js/curso.js"></script>
+<!-- Termina lo que se ve en la pantalla -->
+</body>
+<!-- Termina la pagina -->
+</html>

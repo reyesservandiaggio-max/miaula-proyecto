@@ -1,0 +1,67 @@
+body {
+background-color: #f1f3f4;
+}
+
+.tarjeta-login {
+max-width: 420px;
+margin: 8vh auto;
+}
+
+.logo {
+color: #1a73e8;
+font-weight: 700;
+font-size: 1.8rem;
+}
+
+.curso-cabecera {
+color: #ffffff;
+padding: 16px;
+min-height: 96px;
+}
+
+.curso-cabecera h5 {
+margin-bottom: 4px;
+}
+
+.codigo-curso {
+font-family: monospace;
+font-size: 1.4rem;
+font-weight: 700;
+letter-spacing: 2px;
+}
+
+.tarjeta-curso {
+transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.tarjeta-curso:hover {
+box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15) !important;
+transform: translateY(-2px);
+}
+
+.banner-curso {
+color: #ffffff;
+border-radius: 8px;
+padding: 32px 24px;
+min-height: 150px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+}
+
+.avatar {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+color: #ffffff;
+font-weight: 600;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.texto-anuncio {
+white-space: pre-wrap;
+word-break: break-word;
+}
